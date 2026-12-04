@@ -1,0 +1,397 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/latin-500.css";
+@import "@fontsource/fraunces/latin-600.css";
+@import "@fontsource/outfit/latin-400.css";
+@import "@fontsource/outfit/latin-500.css";
+
+@theme {
+  --color-wall: #d8c3a2;
+  --color-wall-deep: #c9b08a;
+  --color-ink: #2a2118;
+  --color-muted: #6f5b46;
+  --color-paper: #f6f0e6;
+  --color-shelf: #8d5a34;
+  --color-shelf-dark: #5c3a22;
+  --color-page: #efe4d2;
+  --font-display: "Fraunces", "Liberation Serif", serif;
+  --font-sans: "Outfit", "Liberation Sans", sans-serif;
+  --radius: 0.7rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--color-wall);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.room {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-wall);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 2.4rem,
+      color-mix(in oklab, var(--color-ink) 5%, transparent) 2.4rem 2.46rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--color-paper) 28%, var(--color-wall)) 0%,
+      var(--color-wall) 38%,
+      var(--color-wall-deep) 100%
+    );
+}
+
+.mast {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0.25rem;
+}
+
+.mast h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.mast p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.scroller {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.5rem;
+  padding-top: 1.5rem;
+}
+
+.scroller.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.track {
+  --glass: 8.5rem;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  gap: 0.45rem;
+  width: max-content;
+  padding: 1rem 2rem var(--glass);
+  min-height: 100%;
+}
+
+.plank {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--glass) - 0.28rem);
+  height: 0.72rem;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-paper) 35%, var(--color-shelf)) 0%,
+    var(--color-shelf) 42%,
+    var(--color-shelf-dark) 100%
+  );
+  box-shadow: 0 0.45rem 0.7rem color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+
+.glass {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  bottom: 0.4rem;
+  height: calc(var(--glass) - 0.4rem);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-ink) 8%, var(--color-wall)) 0%,
+    color-mix(in oklab, var(--color-ink) 16%, var(--color-wall-deep)) 100%
+  );
+}
+
+.lip {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.4rem;
+  background: var(--color-shelf-dark);
+}
+
+.slot {
+  position: relative;
+  scroll-snap-align: start;
+  flex: none;
+}
+
+.book {
+  position: relative;
+  z-index: 3;
+  display: block;
+  height: var(--stand);
+  transition: transform 180ms ease;
+}
+
+.book:hover {
+  transform: translateY(-0.35rem);
+}
+
+.book:focus-visible,
+.flat:focus-visible,
+.popup-close:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.is-dragging .book:hover {
+  transform: none;
+}
+
+.stand-sm {
+  --stand: 9.6rem;
+}
+.stand-md {
+  --stand: 11.2rem;
+}
+.stand-lg {
+  --stand: 12.6rem;
+}
+.stand-xl {
+  --stand: 14.4rem;
+}
+
+.face {
+  display: flex;
+  height: 100%;
+  filter: drop-shadow(0 0.45rem 0.45rem color-mix(in oklab, var(--color-ink) 32%, transparent));
+}
+
+.face img {
+  height: 100%;
+  width: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pageblock {
+  display: block;
+  height: 100%;
+  flex: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-page) 0 1px,
+    #e4d3b8 1px 2px,
+    #d8c6a8 2px 3px
+  );
+}
+
+.pages-thin .pageblock {
+  width: 0.22rem;
+}
+.pages-mid .pageblock {
+  width: 0.42rem;
+}
+.pages-thick .pageblock {
+  width: 0.72rem;
+}
+
+.reflect {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0.35rem;
+  top: 100%;
+  height: 3.1rem;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.45;
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 100%);
+}
+
+.reflect img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  bottom: 100%;
+  display: block;
+  transform: scaleY(-1);
+  transform-origin: bottom center;
+}
+
+.flat-anchor {
+  position: absolute;
+  z-index: 4;
+  left: 70%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+}
+
+.flat {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  bottom: -7rem;
+  width: 7.6rem;
+  transform: translateX(-50%) rotate(-8deg);
+  transform-origin: center center;
+  filter: drop-shadow(0 0.7rem 0.6rem color-mix(in oklab, var(--color-ink) 38%, transparent));
+}
+
+.flat img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: color-mix(in oklab, var(--color-ink) 48%, transparent);
+}
+
+.popup {
+  position: fixed;
+  z-index: 50;
+  top: 50%;
+  left: 50%;
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.7rem 0.95rem;
+  box-shadow: 0 1.2rem 2.4rem color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+
+.popup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: color-mix(in oklab, var(--color-ink) 5%, var(--color-paper));
+}
+
+.popup-title {
+  margin: 0.75rem 0.15rem 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.popup-author {
+  margin: 0 0.15rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.popup-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 0.15rem 0.4rem color-mix(in oklab, var(--color-ink) 25%, transparent);
+}
+
+.popup-close svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+@media (max-width: 640px) {
+  .mast {
+    padding: 1rem 1rem 0;
+  }
+
+  .mast h1 {
+    font-size: 1.6rem;
+  }
+
+  .stand-sm {
+    --stand: 8.4rem;
+  }
+  .stand-md {
+    --stand: 9.6rem;
+  }
+  .stand-lg {
+    --stand: 10.6rem;
+  }
+  .stand-xl {
+    --stand: 12rem;
+  }
+
+  .flat {
+    width: 6.6rem;
+    bottom: -6rem;
+  }
+
+  .track {
+    --glass: 7.4rem;
+    padding-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .popup {
+    transition: none;
+    animation: none;
+  }
+}
